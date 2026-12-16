@@ -32,32 +32,30 @@
 
 ### 方式一：Chrome 应用商店（推荐 ✨）
 1. 访问 [小红书MCP助手 - Chrome应用商店](https://chromewebstore.google.com/detail/%E5%B0%8F%E7%BA%A2%E4%B9%A6mcp%E5%8A%A9%E6%89%8B/dklmcgbmpnmkndhapabinagmmdmjhjgl)。
-2. 点击 **“添加到 Chrome”**。
+2. 点击 **“添加至 Chrome”**，再按提示确认。
 > **提示**：商店版本支持自动更新，是最省心的安装方式。
 
 ### 方式二：手动下载安装包
-1. 访问 [aredink.com](https://aredink.com/)，点击 **“下载安装包”** 并解压。
-2. 打开 Chrome 扩展管理界面 (`chrome://extensions/`)。
+1. 访问 [扩展安装指南](https://aredink.com/extension/install)，点击 **“直接下载安装包”** 并解压。
+2. 打开 Chrome 扩展管理界面（`chrome://extensions/`）。
 3. 开启右上角的 **“开发者模式”**。
-4. 点击 **“加载已解解压的扩展程序”**，选择解压后的文件夹。
+4. 点击 **“加载已解压的扩展程序”**，选择解压后的文件夹（打开后应能直接看到 `manifest.json`）。
 
-<img width="100%" alt="安装示意图" src="https://github.com/user-attachments/assets/5e646991-bbcd-4020-9ab0-12cbdc5cddcd" />
+<img width="100%" alt="新版扩展安装指南" src="docs/images/install-extension.png" />
 
 ## 🚀 快速上手
 
-### 1. 注册并获取 Token
-前往 [aredink.com](https://aredink.com/) 注册并登录。点击 **【创建连接】** 获取 **API Token**。
-> ⚠️ **注意**：Token 只会展示一次，请妥善保存，后续需填入插件中。
+### 1. 添加浏览器并获取授权密钥
+前往 [发布浏览器](https://aredink.com/dashboard) 注册并登录。点击 **“添加浏览器”**，填写便于识别的名称，然后点击 **“复制授权密钥”**。
+> ⚠️ **注意**：授权密钥仅供你自己的扩展使用，请勿分享给他人。
+
+<img width="100%" alt="新版发布浏览器与连接步骤" src="docs/images/connect-browser.png" />
 
 ### 2. 绑定插件
-点击插件图标，在设置页填入 API Token。绑定成功后，你可以在官网控制台实时查看到插件的在线状态。
-
-<p align="center">
-  <img width="300" src="https://github.com/user-attachments/assets/92e21798-79d9-45fe-9909-009b1fde53b6" />
-</p>
+点击 Chrome 右上角的拼图图标，打开 **“小红书MCP助手”**。将授权密钥粘贴到 **“API Key”** 输入框，再点击 **“连接”**。连接成功后，可在 [发布浏览器](https://aredink.com/dashboard) 查看插件在线状态。
 
 ### 3. 连接测试
-在插件面板中可以一键测试“检查登录状态”，确保小红书账号已登录且 MCP 连接正常。
+在当前 Chrome 中登录小红书创作服务平台，然后在 **“发布浏览器”** 页面点击 **“检查登录”**，确认浏览器在线且小红书账号已登录。
 
 https://github.com/user-attachments/assets/4e1d4348-d268-4fc4-8563-a24a84e309e9
 
@@ -71,7 +69,9 @@ claude mcp add --transport http x-mcp https://mcp.aredink.com/mcp --header "X-AP
 ```
 
 ### 以 Codex 为例
-在终端运行以下命令即可完成添加：
+推荐使用新版 [连接 Codex 指南](https://aredink.com/onboarding)：将页面中的指令发送给 Codex，按提示完成插件安装与授权，再执行页面第 3 步的连接检查。
+
+如果只需直接连接 MCP，也可以在终端运行以下命令：
 ```bash
 export CODEX_XMCP_TOKEN=sk_xxxxxxx
 codex mcp add x-mcp --url https://mcp.aredink.com/mcp --bearer-token-env-var CODEX_XMCP_TOKEN
@@ -81,15 +81,11 @@ codex mcp add x-mcp --url https://mcp.aredink.com/mcp --bearer-token-env-var COD
 
 https://github.com/user-attachments/assets/aef73b85-fd8b-4cdb-b156-fd3005a33bbd
 
+其他支持 MCP 协议的客户端可按以下参数接入：
 
-
-支持通用的 MCP 协议的客户端接入，
-
-1. 选择 HTTP 协议
-2. 连接地址：`https://mcp.aredink.com/mcp`
-3. 设置认证：Header 中增加字段： `X-API-Key`，值为 <你的API-TOKEN>。
-
-更多客户端进行补充。
+1. 选择 HTTP 协议。
+2. 连接地址：`https://mcp.aredink.com/mcp`。
+3. 设置认证：在 Header 中增加字段 `X-API-Key`，值为你的授权密钥。
 
 ### 示例 - 发布
 
